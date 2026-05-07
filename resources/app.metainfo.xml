@@ -5,16 +5,23 @@
   <project_license>MIT</project_license>
   <name>Visual Mute</name>
   <summary>A COSMIC applet that shows microphone mute status and allows quick mute toggling</summary>
+  <developer id="com.github.brandonhc33">
+    <name>Brandon Hernandez Cofre</name>
+  </developer>
+  <description>
+    <p>
+      Visual Mute is a native COSMIC panel applet that shows whether the default system microphone is active or muted.
+      It uses a green microphone icon for active input, a red muted icon for muted input, and lets you toggle the microphone by clicking the applet.
+    </p>
+  </description>
   <icon type="remote" width="64" height="64" scale="1">
-    https://github.com/brandonhc33/visual-mute/raw/main/resources/icons/hicolor/scalable/apps/icon.svg
+    https://github.com/brandonhc33/visual-mute/raw/main/resources/icon.svg
   </icon>
+  <url type="homepage">https://github.com/brandonhc33/visual-mute</url>
   <url type="vcs-browser">https://github.com/brandonhc33/visual-mute</url>
   <launchable type="desktop-id">com.github.brandonhc33.visual-mute.desktop</launchable>
   <provides>
-    <id>com.github.brandonhc33.visual-mute</id>
-    <binaries>
-      <binary>visual-mute</binary>
-    </binaries>
+    <binary>visual-mute</binary>
   </provides>
   <requires>
     <display_length compare="ge">360</display_length>
@@ -25,11 +32,10 @@
     <control>touch</control>
   </supports>
   <categories>
-    <category>COSMIC</category>
+    <category>Utility</category>
   </categories>
   <keywords>
     <keyword>COSMIC</keyword>
   </keywords>
   <content_rating type="oars-1.1" />
 </component>
-

@@ -8,9 +8,15 @@ prefix := '/usr'
 base-dir := absolute_path(clean(rootdir / prefix))
 cargo-target-dir := env('CARGO_TARGET_DIR', 'target')
 appdata-dst := base-dir / 'share' / 'appdata' / appid + '.metainfo.xml'
+metainfo-dst := base-dir / 'share' / 'metainfo' / appid + '.metainfo.xml'
 bin-dst := base-dir / 'bin' / name
 desktop-dst := base-dir / 'share' / 'applications' / appid + '.desktop'
 icon-dst := base-dir / 'share' / 'icons' / 'hicolor' / 'scalable' / 'apps' / appid + '.svg'
+user-prefix := env('HOME') / '.local'
+user-bin-dst := user-prefix / 'bin' / name
+user-desktop-dst := user-prefix / 'share' / 'applications' / appid + '.desktop'
+user-metainfo-dst := user-prefix / 'share' / 'metainfo' / appid + '.metainfo.xml'
+user-icon-dst := user-prefix / 'share' / 'icons' / 'hicolor' / 'scalable' / 'apps' / appid + '.svg'
 
 # Default recipe which runs `just build-release`
 default: build-release
@@ -51,12 +57,24 @@ run *args:
 install:
     install -Dm0755 {{ cargo-target-dir / 'release' / name }} {{bin-dst}}
     install -Dm0644 resources/app.desktop {{desktop-dst}}
-    install -Dm0644 resources/app.metainfo.xml {{appdata-dst}}
+    install -Dm0644 resources/app.metainfo.xml {{metainfo-dst}}
     install -Dm0644 resources/icon.svg {{icon-dst}}
+
+# Installs files for the current user
+install-user:
+    install -Dm0755 {{ cargo-target-dir / 'release' / name }} {{user-bin-dst}}
+    install -Dm0644 resources/app.desktop {{user-desktop-dst}}
+    sed -i 's|^Exec=.*|Exec={{user-bin-dst}} %F|' {{user-desktop-dst}}
+    install -Dm0644 resources/app.metainfo.xml {{user-metainfo-dst}}
+    install -Dm0644 resources/icon.svg {{user-icon-dst}}
 
 # Uninstalls installed files
 uninstall:
-    rm {{bin-dst}} {{desktop-dst}} {{icon-dst}}
+    rm -f {{bin-dst}} {{desktop-dst}} {{metainfo-dst}} {{appdata-dst}} {{icon-dst}}
+
+# Uninstalls current-user files
+uninstall-user:
+    rm -f {{user-bin-dst}} {{user-desktop-dst}} {{user-metainfo-dst}} {{user-icon-dst}}
 
 # Vendor dependencies locally
 vendor:
@@ -79,4 +97,3 @@ tag version:
     git add Cargo.lock
     git commit -m 'release: {{version}}'
     git tag -a {{version}} -m ''
-
